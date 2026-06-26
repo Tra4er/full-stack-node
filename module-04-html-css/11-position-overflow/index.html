@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Position & Overflow</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; padding: 32px; }
+    h2 { margin: 48px 0 12px; }
+    .label { font-size: 0.8rem; background: #333; color: white; padding: 2px 8px; border-radius: 4px; }
+
+    /* ---- POSITION ---- */
+
+    /*
+      static   — default, normal flow (top/left/etc have NO effect)
+      relative — normal flow BUT you can offset with top/left/right/bottom
+      absolute — removed from flow, positioned relative to nearest NON-static ancestor
+      fixed    — removed from flow, positioned relative to the VIEWPORT (stays while scrolling)
+      sticky   — stays in flow until it hits a threshold, then acts like fixed
+    */
+
+    .pos-demo {
+      background: #e8f4f8;
+      border: 1px solid #aaccdd;
+      padding: 16px;
+      height: 200px;
+      position: relative; /* makes this the anchor for absolute children */
+    }
+
+    .static-box {
+      position: static;
+      background: #cce5ff;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .relative-box {
+      position: relative;
+      top: 10px;
+      left: 20px;
+      background: #fff3cd;
+      padding: 8px;
+      display: inline-block;
+    }
+
+    .absolute-box {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #d4edda;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    /* Fixed — follows you as you scroll */
+    .fixed-badge {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #e63946;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+
+    /* ---- OVERLAY PATTERN (very common!) ---- */
+    .card-with-overlay {
+      position: relative;
+      width: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-with-overlay img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 16px;
+    }
+
+    /* ---- OVERFLOW ---- */
+    .overflow-demo {
+      width: 250px;
+      height: 80px;
+      border: 2px solid #3a86ff;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .overflow-visible { overflow: visible; }
+    .overflow-hidden  { overflow: hidden; }
+    .overflow-scroll  { overflow: scroll; }
+    .overflow-auto    { overflow: auto; }
+
+    /* Text overflow — single line truncation */
+    .truncate {
+      width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis; /* adds "..." */
+      border: 1px solid #ddd;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    /* Sticky header example */
+    .sticky-demo {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .sticky-demo table { width: 100%; border-collapse: collapse; }
+    .sticky-demo th {
+      position: sticky;
+      top: 0;
+      background: #1a1a2e;
+      color: white;
+      padding: 10px;
+      text-align: left;
+    }
+    .sticky-demo td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+    .sticky-demo tr:nth-child(even) td { background: #f8f9fa; }
+  </style>
+</head>
+<body>
+
+  <div class="fixed-badge">Fixed — I scroll with you!</div>
+
+  <h1>Position & Overflow</h1>
+
+  <h2>position: static | relative | absolute</h2>
+  <div class="pos-demo">
+    <span class="label">position: relative container</span>
+    <div class="static-box">static (default flow)</div>
+    <div class="relative-box">relative — nudged 10px down, 20px right</div>
+    <div class="absolute-box">absolute — anchored to bottom-right of parent</div>
+  </div>
+
+  <h2>Overlay pattern (relative + absolute)</h2>
+  <div class="card-with-overlay">
+    <img src="https://picsum.photos/300/180?random=5" alt="Landscape">
+    <div class="overlay">
+      <strong>Overlay text</strong><br>
+      <small>Positioned with absolute inside relative</small>
+    </div>
+  </div>
+
+  <h2>overflow</h2>
+  <div class="overflow-demo overflow-visible">
+    overflow: visible (default) — content spills outside the box freely and you can see it
+  </div>
+  <div class="overflow-demo overflow-hidden">
+    overflow: hidden — content is clipped at the box edge, great for containing floats
+  </div>
+  <div class="overflow-demo overflow-scroll">
+    overflow: scroll — always shows scrollbars, even if content fits
+  </div>
+  <div class="overflow-demo overflow-auto">
+    overflow: auto — only shows scrollbar when content overflows. This is usually what you want for containers that might have too much content inside them.
+  </div>
+
+  <h2>text-overflow: ellipsis</h2>
+  <p class="truncate">This is a very long title that gets cut off with dots...</p>
+
+  <h2>position: sticky — table header</h2>
+  <p>Scroll the table below — the header stays pinned:</p>
+  <div class="sticky-demo">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Score</th><th>Level</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Alice</td><td>92</td><td>Advanced</td></tr>
+        <tr><td>Bob</td><td>85</td><td>Intermediate</td></tr>
+        <tr><td>Carol</td><td>78</td><td>Intermediate</td></tr>
+        <tr><td>Dave</td><td>91</td><td>Advanced</td></tr>
+        <tr><td>Eve</td><td>65</td><td>Beginner</td></tr>
+        <tr><td>Frank</td><td>88</td><td>Intermediate</td></tr>
+        <tr><td>Grace</td><td>97</td><td>Advanced</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

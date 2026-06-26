@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; padding: 32px; max-width: 600px; margin: 0 auto; background: #f8f9fa; }
+
+    h1 { margin-bottom: 24px; }
+    h2 { margin: 32px 0 16px; color: #555; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Form layout */
+    .form-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    /* All text-like inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #3a86ff;
+      box-shadow: 0 0 0 3px rgba(58,134,255,0.15);
+    }
+
+    input:invalid { border-color: #e63946; }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    /* Radio & Checkbox */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #3a86ff;  /* modern way to color these */
+    }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: #3a86ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover { background: #1a5fb4; }
+
+    .hint { font-size: 0.8rem; color: #888; margin-top: 4px; }
+    .required { color: #e63946; }
+  </style>
+</head>
+<body>
+
+  <h1>Forms</h1>
+
+  <div class="form-card">
+    <!--
+      action — where to send the data (a server URL)
+      method — GET (data in URL) or POST (data in request body, use for passwords/sensitive data)
+      novalidate — removes browser's default validation (add your own with JS)
+    -->
+    <form action="#" method="post">
+
+      <h2>Text inputs</h2>
+
+      <div class="form-group">
+        <label for="fullname">
+          Full Name <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="fullname"
+          name="fullname"
+          placeholder="Anna Smith"
+          required
+          minlength="2"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" placeholder="anna@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="8">
+        <p class="hint">At least 8 characters</p>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="1" max="120" placeholder="20">
+      </div>
+
+      <div class="form-group">
+        <label for="birthday">Birthday</label>
+        <input type="date" id="birthday" name="birthday">
+      </div>
+
+      <h2>Textarea</h2>
+
+      <div class="form-group">
+        <label for="bio">About me</label>
+        <textarea id="bio" name="bio" placeholder="Tell us something about yourself..."></textarea>
+      </div>
+
+      <h2>Select (dropdown)</h2>
+
+      <div class="form-group">
+        <label for="skill">Current skill level</label>
+        <select id="skill" name="skill">
+          <option value="">-- Choose --</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <h2>Radio buttons (pick one)</h2>
+
+      <div class="form-group">
+        <label>Preferred learning style</label>
+        <div class="radio-group">
+          <label><input type="radio" name="style" value="videos"> Videos</label>
+          <label><input type="radio" name="style" value="reading"> Reading</label>
+          <label><input type="radio" name="style" value="practice" checked> Practice</label>
+        </div>
+      </div>
+
+      <h2>Checkboxes (pick multiple)</h2>
+
+      <div class="form-group">
+        <label>Topics you're interested in</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="topics" value="html" checked> HTML</label>
+          <label><input type="checkbox" name="topics" value="css"> CSS</label>
+          <label><input type="checkbox" name="topics" value="js"> JavaScript</label>
+          <label><input type="checkbox" name="topics" value="react"> React</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit</button>
+
+    </form>
+  </div>
+
+</body>
+</html>

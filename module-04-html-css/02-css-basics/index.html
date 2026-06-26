@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Basics</title>
+  <style>
+    /*
+      CSS SYNTAX:
+      selector {
+        property: value;
+      }
+    */
+
+    /* Tag selector — targets ALL p elements */
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Class selector — targets elements with class="highlight" */
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    /* ID selector — targets the element with id="title" */
+    #title {
+      color: navy;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    /* Three ways to apply CSS (shown below) */
+    .box-inline {
+      /* We'll use inline style in HTML for this one */
+    }
+
+    .box-internal {
+      background: #e0f0ff;
+      padding: 16px;
+      margin: 8px 0;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">CSS Basics</h1>
+
+  <p>This paragraph gets styles from the <code>p</code> tag selector.</p>
+
+  <p class="highlight">This paragraph has the "highlight" class applied.</p>
+
+  <!-- 3 ways to add CSS: -->
+
+  <!-- 1. External stylesheet (best practice — put in <head> as <link rel="stylesheet" href="style.css">) -->
+
+  <!-- 2. Internal style (what we're using here — <style> in <head>) -->
+  <div class="box-internal">
+    This box is styled with an internal stylesheet (in the &lt;style&gt; tag above).
+  </div>
+
+  <!-- 3. Inline style (avoid for real projects — hard to maintain) -->
+  <div style="background: #ffe0e0; padding: 16px; margin: 8px 0; border-radius: 6px;">
+    This box is styled with an <em>inline style</em> (directly on the element).
+  </div>
+
+  <!--
+    TAKEAWAY:
+    Use external stylesheets for real projects.
+    Use internal styles for quick experiments.
+    Avoid inline styles — they're hard to override and messy.
+  -->
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card — Module 4 Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+      MODULE 4 PROJECT — PROFILE CARD
+      Covers: box model, selectors, pseudo-classes, semantic HTML,
+              colors, fonts, links, images, responsiveness
+    */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 24px;
+    }
+
+    /* ---- CARD ---- */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ---- AVATAR ---- */
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+      display: block;
+    }
+
+    /* Online badge — absolute inside relative */
+    .online-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background: #38c976;
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+
+    /* ---- INFO ---- */
+    .name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .role {
+      color: #667eea;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin: 4px 0 16px;
+    }
+
+    .bio {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* ---- STATS ---- */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 16px 0;
+      border-top: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---- TAGS ---- */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: #f0f4ff;
+      color: #667eea;
+    }
+
+    /* ---- SOCIAL LINKS ---- */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f5f5f5;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      background: #667eea;
+      transform: translateY(-2px);
+    }
+
+    /* ---- BUTTONS ---- */
+    .buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: #667eea; color: white; }
+    .btn-outline { background: transparent; color: #667eea; border: 2px solid #667eea; }
+  </style>
+</head>
+<body>
+
+  <!-- Semantic HTML: article is a self-contained piece of content -->
+  <article class="card">
+
+    <div class="avatar-wrapper">
+      <img
+        class="avatar"
+        src="https://picsum.photos/200/200?random=10"
+        alt="Profile photo of Anna Smith"
+      >
+      <div class="online-badge" title="Online"></div>
+    </div>
+
+    <h1 class="name">Anna Smith</h1>
+    <p class="role">Full-Stack Developer</p>
+
+    <p class="bio">
+      Learning to build beautiful web applications from scratch.
+      Passionate about clean code and great user experiences.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">847</div>
+        <div class="stat-label">Commits</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4.2k</div>
+        <div class="stat-label">Followers</div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Node.js</span>
+    </div>
+
+    <div class="social-links">
+      <a href="#" class="social-link" title="GitHub">GH</a>
+      <a href="#" class="social-link" title="LinkedIn">in</a>
+      <a href="#" class="social-link" title="Twitter/X">𝕏</a>
+      <a href="mailto:anna@example.com" class="social-link" title="Email">@</a>
+    </div>
+
+    <div class="buttons">
+      <a href="#" class="btn btn-primary">Follow</a>
+      <a href="#" class="btn btn-outline">Message</a>
+    </div>
+
+  </article>
+
+</body>
+</html>
+
+<!--
+  WHAT THIS PROJECT USES FROM MODULE 4:
+  ✓ Semantic HTML (article, h1, p)
+  ✓ CSS selectors & specificity
+  ✓ Box model (padding, margin, border, border-radius)
+  ✓ Colors (hex, rgba, gradients)
+  ✓ Fonts (Google Fonts, font-weight, font-size)
+  ✓ Images (img, object-fit, border-radius)
+  ✓ Links (a with hover state)
+  ✓ Pseudo-classes (:hover, :active)
+  ✓ Position (relative + absolute for online badge)
+  ✓ display: flex for layout
+  ✓ CSS transitions for smooth hover effects
+  ✓ CSS custom layout with max-width and centering
+-->

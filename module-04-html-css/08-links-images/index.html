@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links & Images</title>
+  <style>
+    body { font-family: sans-serif; padding: 32px; max-width: 700px; margin: 0 auto; }
+    h2 { margin: 32px 0 8px; }
+
+    /* Custom link styles */
+    .custom-link {
+      color: #e63946;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .custom-link:hover { border-bottom-color: #e63946; }
+
+    /* Image techniques */
+    .img-responsive {
+      width: 100%;
+      height: auto;       /* keeps aspect ratio */
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* object-fit — control how image fills its container */
+    .img-container {
+      width: 200px;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 50%;  /* circle */
+      border: 4px solid #3a86ff;
+    }
+
+    .img-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;  /* fills container, crops if needed */
+    }
+
+    /* Figure + figcaption — semantic way to add image captions */
+    figure {
+      margin: 0;
+      display: inline-block;
+    }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* Background image */
+    .hero {
+      background-image: url("https://picsum.photos/700/200?grayscale");
+      background-size: cover;
+      background-position: center;
+      height: 200px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero h3 {
+      color: white;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 20px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Links & Images</h1>
+
+  <h2>Link types</h2>
+
+  <!-- External link — always add target="_blank" rel="noopener" for security -->
+  <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">
+    External link (opens in new tab)
+  </a>
+  <br><br>
+
+  <!-- Internal link — relative path -->
+  <a href="../01-html-basics/index.html">Internal link to HTML Basics</a>
+  <br><br>
+
+  <!-- Anchor link — jump to section on same page -->
+  <a href="#section-images">Jump to Images section (anchor)</a>
+  <br><br>
+
+  <!-- Email / phone links -->
+  <a href="mailto:hello@example.com">Send an email</a>
+  &nbsp;|&nbsp;
+  <a href="tel:+380123456789">Call us</a>
+  <br><br>
+
+  <a href="https://example.com" class="custom-link">Custom styled link</a>
+
+  <h2 id="section-images">Images</h2>
+
+  <!-- Always include alt text — important for accessibility and SEO -->
+  <!-- picsum.photos gives you random placeholder images -->
+  <img
+    src="https://picsum.photos/600/300"
+    alt="A random placeholder photo"
+    class="img-responsive"
+  >
+
+  <h2>Circle image with object-fit: cover</h2>
+  <div class="img-container">
+    <img
+      src="https://picsum.photos/300/300?random=2"
+      alt="Profile photo"
+      class="img-cover"
+    >
+  </div>
+
+  <h2>Figure with caption</h2>
+  <figure>
+    <img
+      src="https://picsum.photos/300/200?random=3"
+      alt="A scenic landscape"
+      style="border-radius: 8px; display: block;"
+    >
+    <figcaption>A random landscape from picsum.photos</figcaption>
+  </figure>
+
+  <h2>Background image</h2>
+  <div class="hero">
+    <h3>Hero with background image</h3>
+  </div>
+
+</body>
+</html>

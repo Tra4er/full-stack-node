@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selectors & Specificity</title>
+  <style>
+    body { font-family: sans-serif; padding: 32px; }
+
+    /* ---- SELECTOR TYPES ---- */
+
+    /* 1. Tag selector — lowest specificity */
+    p { color: gray; }
+
+    /* 2. Class selector — beats tag */
+    .blue { color: blue; }
+
+    /* 3. ID selector — beats class */
+    #red { color: red; }
+
+    /* 4. Attribute selector */
+    input[type="text"] { border: 2px solid #3a86ff; padding: 4px 8px; }
+    a[href^="https"] { color: green; } /* href starts with "https" */
+
+    /* 5. Descendant selector — element inside another */
+    .card p { font-size: 0.9rem; color: #555; }
+
+    /* 6. Child selector — DIRECT child only */
+    .list > li { color: #e63946; }
+
+    /* 7. Adjacent sibling — element immediately after */
+    h2 + p { font-style: italic; }
+
+    /* 8. Combining selectors */
+    p.blue { font-weight: bold; } /* p that also has class blue */
+
+    /* ---- SPECIFICITY SCORE ---- */
+    /*
+      Think of it as: (id, class, tag)
+      tag selector:    (0, 0, 1)
+      class selector:  (0, 1, 0)
+      id selector:     (1, 0, 0)
+      inline style:    (1, 0, 0, 0) — wins over all
+
+      Higher score wins. Equal score — last one in the file wins.
+    */
+
+    /* This has score (0,1,0) — class */
+    .green { color: green; }
+
+    /* This has score (0,1,1) — class + tag — WINS over .green */
+    p.green { color: darkgreen; font-style: italic; }
+
+    /* !important — nuclear option, avoid unless debugging */
+    .force-orange { color: orange !important; }
+
+    /* ---- CARD COMPONENT ---- */
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 8px 0;
+      max-width: 300px;
+    }
+    .card h3 { margin-bottom: 4px; }
+
+    /* ---- LIST ---- */
+    .list { padding: 0; list-style: none; }
+    .list li { padding: 4px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Selectors & Specificity</h1>
+
+  <h2>Selector types</h2>
+
+  <p>Gray — from tag selector</p>
+  <p class="blue">Blue — class beats tag</p>
+  <p id="red">Red — ID beats class</p>
+  <p class="green">Dark green + italic — tag+class (0,1,1) beats just class (0,1,0)</p>
+  <p class="force-orange">Orange — !important forces it</p>
+
+  <h2>Paragraph right after h2 — italic from sibling selector (h2 + p)</h2>
+  <p>This comes after — it's italic too (it's still the first p after h2)</p>
+
+  <h2>Attribute selector</h2>
+  <input type="text" placeholder="Styled with input[type=text]">
+  <br><br>
+  <a href="https://example.com">HTTPS link — green from a[href^="https"]</a>
+  <br>
+  <a href="http://example.com">HTTP link — not green</a>
+
+  <h2>Descendant vs Child</h2>
+  <div class="card">
+    <h3>Card Title</h3>
+    <p>This p is inside .card — styled by .card p</p>
+  </div>
+
+  <ul class="list">
+    <li>Direct child — red (from .list > li)</li>
+    <li>Direct child — red</li>
+  </ul>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudo-elements & Pseudo-classes</title>
+  <style>
+    body { font-family: sans-serif; padding: 32px; }
+    h2 { margin: 32px 0 8px; }
+
+    /* ---- PSEUDO-CLASSES ---- */
+    /* Pseudo-classes target an element in a specific STATE */
+
+    /* :hover — when mouse is over */
+    .btn {
+      background: #3a86ff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #1a5fb4; }
+    .btn:active { transform: scale(0.97); }  /* pressed */
+    .btn:focus { outline: 3px solid orange; } /* keyboard focus */
+
+    /* :nth-child */
+    .striped li:nth-child(even) { background: #f0f4ff; }
+    .striped li:nth-child(odd)  { background: white; }
+    .striped li { padding: 8px 12px; list-style: none; }
+
+    .striped li:first-child { font-weight: bold; }
+    .striped li:last-child  { font-style: italic; }
+
+    /* :not() — exclude something */
+    .tags span:not(.active) { opacity: 0.5; }
+    .tags span {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #3a86ff;
+      color: white;
+      border-radius: 99px;
+      margin: 4px;
+    }
+
+    /* Links states */
+    a:link    { color: blue; }
+    a:visited { color: purple; }
+    a:hover   { color: red; }
+
+    /* ---- PSEUDO-ELEMENTS ---- */
+    /* Pseudo-elements target a PART of an element */
+
+    /* ::before and ::after — insert content without HTML */
+    .quote {
+      position: relative;
+      font-style: italic;
+      font-size: 1.2rem;
+      padding: 16px 32px;
+      border-left: 4px solid #3a86ff;
+    }
+    .quote::before {
+      content: "\201C"; /* " opening quote */
+      font-size: 3rem;
+      color: #3a86ff;
+      position: absolute;
+      left: 4px;
+      top: -8px;
+      line-height: 1;
+    }
+
+    /* ::first-letter */
+    .dropcap::first-letter {
+      font-size: 3rem;
+      font-weight: bold;
+      float: left;
+      line-height: 0.8;
+      margin-right: 6px;
+      color: #3a86ff;
+    }
+
+    /* ::first-line */
+    .first-line-demo::first-line {
+      font-weight: bold;
+      color: #e63946;
+    }
+
+    /* ::placeholder */
+    .styled-input::placeholder { color: #aaa; font-style: italic; }
+    .styled-input {
+      border: 2px solid #3a86ff;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 1rem;
+    }
+
+    /* ::selection — text highlight color */
+    ::selection { background: #ff006e; color: white; }
+  </style>
+</head>
+<body>
+
+  <h1>Pseudo-elements & Pseudo-classes</h1>
+
+  <h2>Pseudo-classes (states)</h2>
+  <button class="btn">Hover me, click me, tab to me</button>
+
+  <h2>:nth-child — striped list</h2>
+  <ul class="striped">
+    <li>First item (bold)</li>
+    <li>Second item</li>
+    <li>Third item</li>
+    <li>Fourth item</li>
+    <li>Fifth item (italic)</li>
+  </ul>
+
+  <h2>:not() — dim inactive tags</h2>
+  <div class="tags">
+    <span class="active">Active</span>
+    <span>Inactive</span>
+    <span>Inactive</span>
+    <span class="active">Active</span>
+  </div>
+
+  <h2>Pseudo-elements</h2>
+  <p class="quote">The best way to learn is to build things.</p>
+
+  <p class="dropcap">ropcap — the first letter of this paragraph is large and styled with ::first-letter, a classic newspaper effect that you can recreate with just a few CSS lines.</p>
+
+  <p class="first-line-demo">The first line of this paragraph is red and bold thanks to ::first-line.
+  The rest of the text is normal. Resize the window to see the first line change!</p>
+
+  <h2>::placeholder</h2>
+  <input class="styled-input" type="text" placeholder="Type something here...">
+
+  <h2>::selection</h2>
+  <p>Select any text on this page — the highlight color is pink!</p>
+
+</body>
+</html>

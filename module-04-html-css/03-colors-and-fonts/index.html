@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colors & Fonts</title>
+  <!-- Google Fonts — free web fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      padding: 32px;
+      background: #f8f9fa;
+    }
+
+    h1 { color: #1a1a2e; }
+
+    /* ---- COLOR FORMATS ---- */
+    .color-named    { color: tomato; }
+    .color-hex      { color: #3a86ff; }     /* most common */
+    .color-rgb      { color: rgb(255, 87, 34); }
+    .color-rgba     { color: rgba(0, 0, 0, 0.5); } /* 4th value = opacity 0–1 */
+    .color-hsl      { color: hsl(270, 80%, 50%); } /* hue, saturation, lightness */
+
+    /* Background colors */
+    .bg-demo {
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    /* ---- FONTS ---- */
+    .font-stack {
+      /* Fallback chain: try each font in order */
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .text-demo {
+      font-size: 1.1rem;    /* relative to parent — use rem, not px usually */
+      font-weight: 600;     /* 100–900, or named: normal, bold */
+      font-style: italic;
+      line-height: 1.8;     /* 1.5–1.8 is comfortable for reading */
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .text-decoration-demo {
+      text-decoration: underline wavy red;
+    }
+
+    /* CSS custom properties (variables) — great for consistent colors */
+    :root {
+      --primary: #3a86ff;
+      --accent: #ff006e;
+      --text: #333;
+    }
+
+    .uses-variables {
+      color: var(--text);
+      background: var(--primary);
+      padding: 8px 16px;
+      border-radius: 4px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Colors & Fonts</h1>
+
+  <h2>Color formats</h2>
+  <p class="color-named">Named color: tomato</p>
+  <p class="color-hex">Hex: #3a86ff (most common format)</p>
+  <p class="color-rgb">RGB: rgb(255, 87, 34)</p>
+  <p class="color-rgba">RGBA: rgba(0,0,0,0.5) — semi-transparent</p>
+  <p class="color-hsl">HSL: hsl(270, 80%, 50%) — great for themes</p>
+  <div class="bg-demo">Gradient background using linear-gradient()</div>
+
+  <h2>Font properties</h2>
+  <p class="text-demo">Styled text — bold, italic, uppercase, spaced out</p>
+  <p class="text-decoration-demo">Wavy red underline</p>
+
+  <h2>CSS Variables</h2>
+  <div class="uses-variables">This uses --primary from :root</div>
+
+</body>
+</html>

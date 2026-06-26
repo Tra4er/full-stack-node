@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic HTML</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; color: #333; }
+
+    header {
+      background: #1a1a2e;
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 24px;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    main {
+      max-width: 800px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    article {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    article h2 { margin-bottom: 8px; }
+    article p { color: #666; line-height: 1.6; }
+
+    aside {
+      background: #f5f5f5;
+      border-left: 4px solid #3a86ff;
+      padding: 16px;
+      margin-top: 16px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    footer {
+      background: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 24px;
+      margin-top: 48px;
+    }
+
+    time { font-size: 0.85rem; color: #999; }
+    address { font-style: normal; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!--
+    SEMANTIC HTML means using the RIGHT tag for the right content.
+    Non-semantic: <div>, <span> — generic containers, no meaning
+    Semantic:     <header>, <nav>, <main>, <article>, <section>, <aside>, <footer> — meaningful!
+
+    Why it matters:
+    - Screen readers use it to help visually impaired users navigate
+    - Search engines understand page structure
+    - Other developers understand your code
+  -->
+
+  <header>
+    <h1>My Blog</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Articles</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Latest Articles</h2>
+
+      <article>
+        <h2>Learning HTML in 2024</h2>
+        <time datetime="2024-10-15">October 15, 2024</time>
+        <p>Semantic HTML is more important than ever. Using the right tags helps both
+        users and search engines understand your content structure...</p>
+        <address>By <a href="#">Anna Smith</a></address>
+      </article>
+
+      <article>
+        <h2>Why CSS is Actually Fun</h2>
+        <time datetime="2024-10-10">October 10, 2024</time>
+        <p>CSS gets a bad reputation, but modern CSS with Flexbox and Grid
+        makes layout genuinely enjoyable...</p>
+        <address>By <a href="#">Anna Smith</a></address>
+      </article>
+    </section>
+
+    <aside>
+      <h3>About the Author</h3>
+      <p>Anna is a full-stack developer learning the ropes of web development.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 My Blog. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
